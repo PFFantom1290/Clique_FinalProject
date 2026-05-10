@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="project.clique.problem.CliqueController"
+            prefHeight="650.0" prefWidth="950.0"
+            style="-fx-background-color: #F0F4FF;">
+
+    <!-- ==================== HEADER ==================== -->
+    <top>
+        <VBox style="-fx-background-color: #2E4A8B; -fx-padding: 14 20 14 20;">
+            <Label text="Clique Problem Visualizer"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="SDT 202  ·  Team 5: Ivan Havrylenko, Denys Konovalov  ·  AUK Spring 2026"
+                   style="-fx-font-size: 11px; -fx-text-fill: #AAC0FF;"/>
+        </VBox>
+    </top>
+
+    <!-- ==================== CANVAS ==================== -->
+    <center>
+        <Canvas fx:id="graphCanvas"
+                width="650" height="560"
+                onMouseClicked="#onCanvasClicked"
+                style="-fx-cursor: crosshair;"/>
+    </center>
+
+    <!-- ==================== SIDE PANEL ==================== -->
+    <right>
+        <VBox spacing="9"
+              style="-fx-padding: 16; -fx-background-color: white;
+                     -fx-border-color: #C8D4F0; -fx-border-width: 0 0 0 1;"
+              prefWidth="290">
+
+            <!-- Title -->
+            <Label text="Graph Controls"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #2E4A8B;"/>
+
+            <!-- Preset / clear -->
+            <Button text="Load Social Network"
+                    onAction="#loadSocialNetwork"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #2E4A8B; -fx-text-fill: white;
+                           -fx-padding: 9; -fx-font-size: 12px; -fx-cursor: hand;"/>
+            <Button text="Clear Graph"
+                    onAction="#clearGraph"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #E8ECF8; -fx-padding: 9;
+                           -fx-font-size: 12px; -fx-cursor: hand;"/>
+
+            <Separator/>
+
+            <!-- Interaction mode -->
+            <Label text="Interaction Mode"
+                   style="-fx-font-weight: bold; -fx-text-fill: #444; -fx-font-size: 12px;"/>
+            <RadioButton fx:id="addVertexMode"
+                         text="Add Vertex  (click empty canvas)"
+                         onAction="#setAddVertexMode"
+                         style="-fx-font-size: 12px;"/>
+            <RadioButton fx:id="addEdgeMode"
+                         text="Add Edge  (click two vertices)"
+                         onAction="#setAddEdgeMode"
+                         style="-fx-font-size: 12px;"/>
+
+            <Separator/>
+
+            <!-- Algorithm buttons -->
+            <Label text="Algorithms"
+                   style="-fx-font-weight: bold; -fx-text-fill: #444; -fx-font-size: 12px;"/>
+            <Button text="Brute Force   O(2^n · n²)"
+                    onAction="#runBruteForce"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #C94020; -fx-text-fill: white;
+                           -fx-padding: 9; -fx-font-size: 11px; -fx-cursor: hand;"/>
+            <Button text="Bron-Kerbosch   O(3^(n/3))"
+                    onAction="#runBronKerbosch"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #28A845; -fx-text-fill: white;
+                           -fx-padding: 9; -fx-font-size: 11px; -fx-cursor: hand;"/>
+
+            <Separator/>
+
+            <!-- Results -->
+            <Label text="Results"
+                   style="-fx-font-weight: bold; -fx-text-fill: #444; -fx-font-size: 12px;"/>
+            <TextArea fx:id="resultsArea"
+                      prefHeight="195"
+                      editable="false"
+                      wrapText="true"
+                      style="-fx-font-family: 'Courier New'; -fx-font-size: 11px;"/>
+
+            <!-- Status bar -->
+            <Label fx:id="statusLabel"
+                   text="Click the canvas in Add Vertex mode to place vertices."
+                   wrapText="true"
+                   style="-fx-font-size: 11px; -fx-text-fill: #555;"/>
+        </VBox>
+    </right>
+
+</BorderPane>
